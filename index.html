@@ -154,6 +154,7 @@
     }
   </style>
   <link rel="stylesheet" href="neon.css">
+<link rel="stylesheet" href="orbit.css">
 </head>
 <body>
   <header class="top">
@@ -187,13 +188,34 @@
       </div>
     </div>
 
-    <section class="component-strip" aria-label="Live components" data-i18n-label="selectNode">
+    <div class="component-mode">
+      <div class="mode-tools" role="group" aria-label="Component navigation" data-i18n-label="orbitTools">
+        <button type="button" id="orbit-toggle" class="orbit-icon-control" aria-label="Show orbital navigation" title="Show orbital navigation" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4.7" transform="rotate(-35 12 12)"/><circle cx="12" cy="12" r="2.7"/><circle cx="20.2" cy="6.1" r="1.9" fill="currentColor" stroke="none"/></svg></button>
+        <div class="orbit-playback" id="orbit-playback" hidden>
+          <button type="button" id="orbit-motion" class="orbit-icon-control" aria-label="Pause orbit" title="Pause orbit" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+          <select id="orbit-speed" class="orbit-speed" aria-label="Orbit speed" title="Orbit speed">
+            <option value="1">1×</option><option value="2">2×</option><option value="3">3×</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="component-navigation" id="component-navigation">
+      <section class="component-strip" aria-label="Live components" data-i18n-label="selectNode">
       <button type="button" class="component-card" data-node="flash" aria-pressed="false"><span class="card-label">Flash</span><span class="card-value mono" id="tile-flash">—</span><span class="card-status" aria-hidden="true"></span></button>
       <button type="button" class="component-card" data-node="cpu" aria-pressed="true"><span class="card-label">CPU</span><span class="card-value mono" id="tile-cpu">Idle</span><span class="card-status" aria-hidden="true"></span></button>
       <button type="button" class="component-card" data-node="ram" aria-pressed="false"><span class="card-label">RAM</span><span class="card-value mono" id="tile-ram">0x00</span><span class="card-status" aria-hidden="true"></span></button>
       <button type="button" class="component-card" data-node="pc" aria-pressed="false"><span class="card-label">PC</span><span class="card-value mono" id="tile-pc">0x0000</span><span class="card-status" aria-hidden="true"></span></button>
       <button type="button" class="component-card" data-node="wreg" aria-pressed="false"><span class="card-label">WREG</span><span class="card-value mono" id="tile-wreg">0x00</span><span class="card-status" aria-hidden="true"></span></button>
-    </section>
+      </section>
+      <div class="component-orbit" id="component-orbit" hidden role="group" aria-label="Orbital component navigation" data-i18n-label="orbitNavigation">
+        <div class="orbit-path" aria-hidden="true"></div>
+        <button type="button" class="orbit-node" data-node="flash" aria-pressed="false"><span class="orbit-glyph"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 4h14l7 7v25H10z"/><path d="M24 4v8h7M17 17h9M17 23h9M17 29h6"/><path d="M7 12h3M7 20h3M7 28h3"/></svg></span><span>Flash</span></button>
+        <button type="button" class="orbit-node" data-node="cpu" aria-pressed="true"><span class="orbit-glyph"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="10" y="10" width="20" height="20" rx="4"/><rect x="16" y="16" width="8" height="8" rx="2"/><path d="M15 4v6m10-6v6M15 30v6m10-6v6M4 15h6M4 25h6m20-10h6m-6 10h6"/></svg></span><span>CPU</span></button>
+        <button type="button" class="orbit-node" data-node="ram" aria-pressed="false"><span class="orbit-glyph"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="32" height="19" rx="3"/><rect x="8" y="15" width="9" height="9" rx="1"/><rect x="22" y="15" width="9" height="9" rx="1"/><path d="M9 29v5m6-5v5m10-5v5m6-5v5"/></svg></span><span>RAM</span></button>
+        <button type="button" class="orbit-node" data-node="pc" aria-pressed="false"><span class="orbit-glyph"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="M20 9v11l8 4M9 20h3m16 0h3"/><circle cx="20" cy="20" r="2" fill="currentColor"/></svg></span><span>PC</span></button>
+        <button type="button" class="orbit-node" data-node="wreg" aria-pressed="false"><span class="orbit-glyph"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="8" width="30" height="24" rx="4"/><path d="M10 16l4 9 6-10 6 10 4-9"/><path d="M10 32v4m20-4v4M10 4v4m20-4v4"/></svg></span><span>WREG</span></button>
+      </div>
+    </div>
 
     <div class="lab">
       <section class="board" aria-labelledby="map-title">
@@ -342,6 +364,8 @@
       execute: 'التنفيذ',
       inspect: 'استكشف أحد المكوّنات',
       selectNode: 'اختيار مكوّن',
+      orbitTools: 'أدوات التنقل بين المكوّنات',
+      orbitNavigation: 'التنقل المداري للمكوّنات',
       timeline: 'تسلسل دورات التعليمات',
       ready: 'البدء',
       firstFetch: 'الجلب الأول',
@@ -609,5 +633,6 @@
     render(0, false);
   </script>
 <script src="reading-guide.js"></script>
+<script src="orbit.js"></script>
 </body>
 </html>
