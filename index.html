@@ -188,6 +188,13 @@
       </div>
     </div>
 
+    <div class="lab-navigation">
+      <nav class="section-jumps" aria-label="Jump to lab sections" data-i18n-label="sectionJumps">
+        <a class="orbit-icon-control" href="#lab-map" aria-label="Signal map" title="Signal map" data-i18n-label="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><rect x="2" y="8" width="6" height="8" rx="1.5"/><rect x="16" y="8" width="6" height="8" rx="1.5"/><path d="M8 12h8m-3-3 3 3-3 3"/></svg></a>
+        <a class="orbit-icon-control" href="#lab-inspector" aria-label="Component inspector" title="Component inspector" data-i18n-label="inspect"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg></a>
+        <a class="orbit-icon-control" href="#lab-timeline" aria-label="Instruction timeline" title="Instruction timeline" data-i18n-label="timeline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 12h18"/><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/><path d="M5 5v3m7 8v3m7-14v3"/></svg></a>
+        <a class="orbit-icon-control" href="#lab-reference" aria-label="Datasheet and reference notes" title="Datasheet and reference notes" data-i18n-label="referenceJump"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM15 3v5h4M8 12h8m-8 4h8"/></svg></a>
+      </nav>
     <div class="component-mode">
       <div class="mode-tools" role="group" aria-label="Component navigation" data-i18n-label="orbitTools">
         <button type="button" id="orbit-toggle" class="orbit-icon-control" aria-label="Show orbital navigation" title="Show orbital navigation" aria-controls="component-orbit" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4.7" transform="rotate(-35 12 12)"/><circle cx="12" cy="12" r="2.7"/><circle cx="20.2" cy="6.1" r="1.9" fill="currentColor" stroke="none"/></svg></button>
@@ -199,6 +206,7 @@
           </select>
         </div>
       </div>
+    </div>
     </div>
     <div class="component-navigation" id="component-navigation">
       <section class="component-strip" aria-label="Live component values and selector" data-i18n-label="cardGroup">
@@ -220,7 +228,7 @@
     </div>
 
     <div class="lab">
-      <section class="board" aria-labelledby="map-title">
+      <section class="board" id="lab-map" tabindex="-1" aria-labelledby="map-title">
         <div class="board-top">
           <h2 class="eyebrow" id="map-title" data-i18n="map">Signal map</h2>
           <span class="mono"><span data-i18n="cycle">CYCLE</span> <bdi dir="ltr" id="cycle-count">00 / 04</bdi></span>
@@ -289,7 +297,7 @@
             <div><dt data-i18n="execute">Execute</dt><dd><code id="execute-stage">—</code></dd></div>
           </dl>
         </section>
-        <section class="inspect-section" aria-labelledby="node-title">
+        <section class="inspect-section" id="lab-inspector" tabindex="-1" aria-labelledby="node-title">
           <p class="eyebrow" data-i18n="inspect">Inspect a component</p>
           <div class="inspect-heading">
             <h2 id="node-title">CPU</h2>
@@ -300,7 +308,7 @@
       </aside>
     </div>
 
-    <section class="timeline-section" aria-labelledby="timeline-title">
+    <section class="timeline-section" id="lab-timeline" tabindex="-1" aria-labelledby="timeline-title">
       <h2 class="eyebrow" id="timeline-title" data-i18n="timeline">Instruction timeline</h2>
       <ol class="timeline">
         <li><button type="button" data-cycle="0" aria-current="step"><span class="mono">00</span> <span data-i18n="ready">Ready</span></button></li>
@@ -311,7 +319,7 @@
       </ol>
     </section>
     <p class="sr-only" id="announcement" role="status"></p>
-    <footer class="notes">
+    <footer class="notes" id="lab-reference" tabindex="-1">
       <p data-i18n="note">Values are shown after each instruction cycle. This model covers three single-word instructions.</p>
       <a href="https://ww1.microchip.com/downloads/en/devicedoc/39564c.pdf" data-i18n="reference">Microchip PIC18FXX2 datasheet ↗</a>
       <div class="creator-signature"><img src="m7-liquid-glass.png" alt="" width="34" height="34"><span>Mohammed Al-Saray · M7 AI.G</span></div>
@@ -367,6 +375,8 @@
       inspect: 'استكشف أحد المكوّنات',
       selectNode: 'اختيار مكوّن',
       cardGroup: 'القيم الحية واختيار المكوّنات',
+      sectionJumps: 'انتقل إلى أقسام المختبر',
+      referenceJump: 'ورقة البيانات والملاحظات المرجعية',
       orbitTools: 'أدوات التنقل بين المكوّنات',
       orbitNavigation: 'مدار M7 AI.G للمكوّنات',
       timeline: 'تسلسل دورات التعليمات',
@@ -459,6 +469,7 @@
       }
       for (const [element, key, original] of staticLabels) {
         element.setAttribute('aria-label', isArabic() ? arabic[key] : original);
+        if (element.closest('.section-jumps') && element.hasAttribute('title')) element.title = element.getAttribute('aria-label');
       }
       for (const node of nodeControls) {
         const name = componentCopy()[node.dataset.node][0];

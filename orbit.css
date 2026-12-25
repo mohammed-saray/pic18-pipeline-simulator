@@ -36,3 +36,10 @@
 .orbit-brand img{width:74px;height:74px;display:block;object-fit:contain;border-radius:50%}
 .orbit-brand:hover,.orbit-brand:focus-visible{box-shadow:0 0 36px #6efaff88;border-color:#fff}
 .orbit-brand:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+.lab-navigation{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.lab-navigation .component-mode{margin:0}
+.section-jumps{display:flex;gap:7px;align-items:center}
+.section-jumps a{text-decoration:none}
+.section-jumps a:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+#lab-map,#lab-inspector,#lab-timeline,#lab-reference{scroll-margin-top:18px}
+#lab-map:target,#lab-inspector:target,#lab-timeline:target,#lab-reference:target{outline:1px solid #59e9ff88;outline-offset:3px;border-radius:8px}

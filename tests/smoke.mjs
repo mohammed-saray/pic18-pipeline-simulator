@@ -161,10 +161,20 @@ try {
  check('orbit control label is Arabic',await evaluate("(/[\u0600-\u06ff]/).test(document.querySelector('#orbit-toggle').getAttribute('aria-label'))"),true);
  check('Arabic M7 AI.G orbit identity',await evaluate("document.querySelector('#component-orbit').getAttribute('aria-label').includes('M7 AI.G')"),true);
  check('Arabic text displayed',await evaluate("(/[\\u0600-\\u06ff]/).test(document.querySelector('h1').textContent)"),true);
+ check('section navigator has four genuine icon-only links',await evaluate("(()=>{const links=[...document.querySelectorAll('.section-jumps a')];return links.length===4&&links.every(a=>a.textContent.trim()===''&&!!a.querySelector('svg')&&!!document.querySelector(a.hash)&&a.getAttribute('aria-label').length>0&&a.title===a.getAttribute('aria-label'))})()"),true);
+ const beforeJump=await snapshot();
+ for(const id of ['lab-map','lab-inspector','lab-timeline','lab-reference']){
+  await evaluate("document.querySelector('.section-jumps a[href=\"#"+id+"\"]').click()");
+  await wait(120);
+  check('native section jump '+id,await evaluate("[location.hash,document.activeElement.id]"),['#'+id,id]);
+ }
+ check('navigation never changes simulation',await snapshot(),beforeJump);
+ await evaluate("history.replaceState(null,'',location.pathname);window.scrollTo(0,0)");
  await rpc('Emulation.setDeviceMetricsOverride',{width:375,height:812,deviceScaleFactor:1,mobile:true});
  await rpc('Emulation.setTouchEmulationEnabled',{enabled:true});
  await wait(250);
  check('mobile fallback grid and no orbital controls',await evaluate("document.querySelector('#component-orbit').hidden && getComputedStyle(document.querySelector('.component-mode')).display==='none' && getComputedStyle(document.querySelector('.component-strip')).display==='grid'"),true);
+ check('mobile section navigation visible with 44px icons',await evaluate("getComputedStyle(document.querySelector('.section-jumps')).display==='flex'&&[...document.querySelectorAll('.section-jumps a')].every(a=>a.getBoundingClientRect().width>=44&&a.getBoundingClientRect().height>=44)"),true);
  check('mobile RTL no horizontal overflow',await evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1"),true);
  check('mobile targets >=44px',await evaluate("[...document.querySelectorAll('button.component-card,.controls button')].filter(e=>!e.disabled).every(e=>e.getBoundingClientRect().height>=44)"),true);
  await evaluate("document.querySelector('#next').click()");
