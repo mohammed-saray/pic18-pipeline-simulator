@@ -153,6 +153,7 @@
       .packet { display: none; }
     }
   </style>
+  <link rel="stylesheet" href="neon.css">
 </head>
 <body>
   <header class="top">
@@ -185,6 +186,14 @@
         <button type="button" class="primary" id="next"><span data-i18n="next">Next cycle</span> <span class="next-arrow" aria-hidden="true">→</span></button>
       </div>
     </div>
+
+    <section class="component-strip" aria-label="Live components" data-i18n-label="selectNode">
+      <button type="button" class="component-card" data-node="flash" aria-pressed="false"><span class="card-label">Flash</span><span class="card-value mono" id="tile-flash">—</span><span class="card-status" aria-hidden="true"></span></button>
+      <button type="button" class="component-card" data-node="cpu" aria-pressed="true"><span class="card-label">CPU</span><span class="card-value mono" id="tile-cpu">Idle</span><span class="card-status" aria-hidden="true"></span></button>
+      <button type="button" class="component-card" data-node="ram" aria-pressed="false"><span class="card-label">RAM</span><span class="card-value mono" id="tile-ram">0x00</span><span class="card-status" aria-hidden="true"></span></button>
+      <button type="button" class="component-card" data-node="pc" aria-pressed="false"><span class="card-label">PC</span><span class="card-value mono" id="tile-pc">0x0000</span><span class="card-status" aria-hidden="true"></span></button>
+      <button type="button" class="component-card" data-node="wreg" aria-pressed="false"><span class="card-label">WREG</span><span class="card-value mono" id="tile-wreg">0x00</span><span class="card-status" aria-hidden="true"></span></button>
+    </section>
 
     <div class="lab">
       <section class="board" aria-labelledby="map-title">
@@ -242,7 +251,7 @@
         <div class="legend" aria-label="Signal colors" data-i18n-label="legend">
           <span><i style="--line: var(--fetch)"></i><span data-i18n="fetchSignal">Instruction fetch</span></span>
           <span><i style="--line: var(--data)"></i><span data-i18n="ramSignal">RAM access</span></span>
-          <span><i style="--line: #79968a"></i><span data-i18n="inactiveSignal">Inactive connection</span></span>
+          <span><i style="--line: #6e849e"></i><span data-i18n="inactiveSignal">Inactive connection</span></span>
         </div>
       </section>
 
@@ -263,13 +272,6 @@
             <code class="readout" id="node-value">Idle</code>
           </div>
           <p class="description" id="node-description">The execute stage runs the instruction fetched during the previous cycle.</p>
-          <div class="node-picker" aria-label="Select a component" data-i18n-label="selectNode">
-            <button type="button" data-node="flash" aria-pressed="false">Flash</button>
-            <button type="button" data-node="cpu" aria-pressed="true">CPU</button>
-            <button type="button" data-node="ram" aria-pressed="false">RAM</button>
-            <button type="button" data-node="pc" aria-pressed="false">PC</button>
-            <button type="button" data-node="wreg" aria-pressed="false">WREG</button>
-          </div>
         </section>
       </aside>
     </div>
@@ -288,6 +290,7 @@
     <footer class="notes">
       <p data-i18n="note">Values are shown after each instruction cycle. This model covers three single-word instructions.</p>
       <a href="https://ww1.microchip.com/downloads/en/devicedoc/39564c.pdf" data-i18n="reference">Microchip PIC18FXX2 datasheet ↗</a>
+      <div class="creator-signature"><img src="m7-liquid-glass.png" alt="" width="34" height="34"><span>Mohammed Al-Saray · M7 AI.G</span></div>
     </footer>
   </main>
 
@@ -430,7 +433,7 @@
       for (const [element, key, original] of staticLabels) {
         element.setAttribute('aria-label', isArabic() ? arabic[key] : original);
       }
-      for (const node of nodeControls.filter((element) => element.matches('g'))) {
+      for (const node of nodeControls) {
         const name = componentCopy()[node.dataset.node][0];
         node.setAttribute('aria-label', (isArabic() ? 'عرض تفاصيل ' : 'Inspect ') + name);
       }
@@ -450,6 +453,13 @@
       byId('node-title').textContent = name;
       byId('node-description').textContent = description;
       byId('node-value').textContent = values[selected];
+      const tileValues = {flash: frame.fetch?.op ?? '—', cpu: frame.execute?.op ?? idleText(), ram: hex(frame.ram), pc: hex(frame.pc, 4), wreg: hex(frame.wreg)};
+      for (const [key, value] of Object.entries(tileValues)) {
+        const tile = byId('tile-' + key);
+        tile.textContent = value;
+        const name = componentCopy()[key][0];
+        tile.closest('button').setAttribute('aria-label', name + ': ' + value);
+      }
       for (const node of nodeControls) {
         node.setAttribute('aria-pressed', String(node.dataset.node === selected));
       }
@@ -488,7 +498,7 @@
       const nodes = { flash: Boolean(frame.fetch), cpu: Boolean(frame.execute), ram: writing,
         pc: Boolean(frame.fetch), wreg: touchesWreg };
       for (const [name, on] of Object.entries(nodes)) {
-        document.querySelector('.node[data-node="' + name + '"]').classList.toggle('is-active', on);
+        for (const element of document.querySelectorAll('[data-node="' + name + '"]')) element.classList.toggle('is-active', on);
       }
       if (animate && !reducedMotion.matches) {
         if (frame.fetch) pulse('fetch-packet');
@@ -598,5 +608,6 @@
     setLanguage(savedLanguage === 'ar' ? 'ar' : 'en');
     render(0, false);
   </script>
+<script src="reading-guide.js"></script>
 </body>
 </html>
