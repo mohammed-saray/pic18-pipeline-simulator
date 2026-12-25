@@ -43,6 +43,7 @@ try {
  await rpc('Emulation.setDeviceMetricsOverride',{width:1400,height:950,deviceScaleFactor:1,mobile:false});
  await rpc('Page.navigate',{url:page});
  for(let n=0;n<40;n++){if(await evaluate("document.readyState==='complete' && !!document.querySelector('.component-card')"))break;await wait(100);}
+ check('original project logo is separate from M7 and matches favicon',await evaluate("(()=>{const header=document.querySelector('.brand .project-logo'),tab=document.querySelector('link[rel=icon]'),m7=document.querySelector('#orbit-brand img');return header.complete&&header.naturalWidth>0&&tab.type==='image/svg+xml'&&tab.href===header.src&&header.src.endsWith('/pic18-logo.svg')&&m7.src!==header.src})()"),true);
  check('first paint opens desktop orbit',await evaluate("!document.querySelector('#component-orbit').hidden && document.querySelector('#component-navigation').classList.contains('orbit-mode')"),true);
  await wait(250);
  check('default original M7 logo center and safe Instagram link',await evaluate("(()=>{const a=document.querySelector('#orbit-brand'),i=a.querySelector('img');return !a.hidden&&a.href==='https://www.instagram.com/m7.ai.g/'&&a.target==='_blank'&&a.rel.includes('noopener')&&a.rel.includes('noreferrer')&&i.naturalWidth>0&&i.getAttribute('src')==='m7-liquid-glass.png'})()"),true);
