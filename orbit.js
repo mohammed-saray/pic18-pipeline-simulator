@@ -9,7 +9,7 @@
  const cards = Array.from(nav.querySelectorAll('.component-card'));
  const eligible = matchMedia('(min-width:841px) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
  const glyphs = {"orbit":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"12\" rx=\"10\" ry=\"4.7\" transform=\"rotate(-35 12 12)\"/><circle cx=\"12\" cy=\"12\" r=\"2.7\"/><circle cx=\"20.2\" cy=\"6.1\" r=\"1.9\" fill=\"currentColor\" stroke=\"none\"/></svg>","grid":"<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"2\"/></svg>","pause":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><rect x=\"7\" y=\"5\" width=\"4\" height=\"14\" rx=\"1\"/><rect x=\"14\" y=\"5\" width=\"4\" height=\"14\" rx=\"1\"/></svg>","play":"<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M8 5.5a1 1 0 0 0-1 1v11a1 1 0 0 0 1.5.9l9-5.5a1 1 0 0 0 0-1.8l-9-5.5Z\"/></svg>"};
- let enabled=false, paused=false, hovering=false, focused=false, frame=0, phase=-Math.PI/2, last=0;
+ let preferred=true, enabled=false, paused=false, hovering=false, focused=false, frame=0, phase=-Math.PI/2, last=0;
  const spots=new Map();
  const arabic=()=>document.documentElement.lang==='ar';
  const label=(el,en,ar)=>{const name=arabic()?ar:en;el.setAttribute('aria-label',name);el.title=name;};
@@ -67,7 +67,7 @@
   }
   labels();
  }
- mode.addEventListener('click',()=>setMode(!enabled));
+ mode.addEventListener('click',()=>{preferred=!enabled;setMode(preferred);});
  motion.addEventListener('click',()=>{paused=!paused;labels();start();});
  stage.addEventListener('pointerenter',()=>{hovering=true;});
  stage.addEventListener('pointerleave',()=>{hovering=false;});
@@ -75,8 +75,8 @@
  stage.addEventListener('pointerdown',()=>{focused=false;start();});
  stage.addEventListener('focusout',e=>{if(!stage.contains(e.relatedTarget)){focused=false;start();}});
  new MutationObserver(start).observe(stage,{attributes:true,attributeFilter:['aria-pressed'],subtree:true});
- eligible.addEventListener('change',()=>{if(!eligible.matches)setMode(false);});
+ eligible.addEventListener('change',()=>setMode(preferred));
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start();});
  new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
- labels();
+ setMode(preferred);
 })();

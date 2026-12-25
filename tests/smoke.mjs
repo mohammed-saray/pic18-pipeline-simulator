@@ -43,6 +43,7 @@ try {
  await rpc('Emulation.setDeviceMetricsOverride',{width:1400,height:950,deviceScaleFactor:1,mobile:false});
  await rpc('Page.navigate',{url:page});
  for(let n=0;n<40;n++){if(await evaluate("document.readyState==='complete' && !!document.querySelector('.component-card')"))break;await wait(100);}
+ check('first paint opens desktop orbit',await evaluate("!document.querySelector('#component-orbit').hidden && document.querySelector('#component-navigation').classList.contains('orbit-mode')"),true);
  const snapshot=()=>evaluate("['cycle-count','tile-flash','tile-cpu','tile-ram','tile-pc','tile-wreg'].map(id=>document.getElementById(id).textContent)");
  check('initial values',await snapshot(),['00 / 04','—','Idle','0x00','0x0000','0x00']);
  const frames=[['01 / 04','MOVLW','Idle','0x00','0x0002','0x00'],['02 / 04','MOVWF','MOVLW','0x00','0x0004','0x25'],['03 / 04','INCF','MOVWF','0x25','0x0006','0x25'],['04 / 04','—','INCF','0x26','0x0006','0x25']];
@@ -78,8 +79,10 @@ try {
  check('desktop enlarged board',await evaluate("document.querySelector('.graph').getBoundingClientRect().height>=360"),true);
  const shot=(await rpc('Page.captureScreenshot',{format:'png'})).data;
  if(process.env.PIC18_SCREENSHOT) await writeFile(process.env.PIC18_SCREENSHOT,Buffer.from(shot,'base64'));
- check('grid is default and orbit hidden',await evaluate("document.querySelector('#component-orbit').hidden && document.querySelector('#orbit-playback').hidden"),true);
+ check('orbit is desktop default',await evaluate("!document.querySelector('#component-orbit').hidden && !document.querySelector('#orbit-playback').hidden"),true);
  check('orbit toggle icon only',await evaluate("document.querySelector('#orbit-toggle').textContent.trim()==='' && !!document.querySelector('#orbit-toggle svg')"),true);
+ await evaluate("document.querySelector('#orbit-toggle').click()");
+ check('grid remains available when desired',await evaluate("document.querySelector('#component-orbit').hidden"),true);
  await evaluate("document.querySelector('#orbit-toggle').click()");
  await wait(300);
  check('orbit and controls open',await evaluate("!document.querySelector('#component-orbit').hidden && !document.querySelector('#orbit-playback').hidden"),true);
@@ -135,14 +138,14 @@ try {
  check('desktop touch forces static mode',await evaluate("document.querySelector('#component-orbit').hidden && getComputedStyle(document.querySelector('.component-mode')).display==='none'"),true);
  await rpc('Emulation.setTouchEmulationEnabled',{enabled:false});
  await wait(100);
- await evaluate("document.querySelector('#orbit-toggle').click()");
+ check('desktop eligibility restores preferred orbit',await evaluate("!document.querySelector('#component-orbit').hidden"),true);
  await rpc('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
  await wait(350);
  console.log('Reduced diagnostics',await evaluate("({reduced:matchMedia('(prefers-reduced-motion:reduce)').matches,eligible:matchMedia('(min-width:841px) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches,hidden:document.querySelector('#component-orbit').hidden,display:getComputedStyle(document.querySelector('.component-mode')).display})"));
  check('reduced-motion desktop fallback',await evaluate("document.querySelector('#component-orbit').hidden && getComputedStyle(document.querySelector('.component-mode')).display==='none'"),true);
  await rpc('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
  await wait(100);
- await evaluate("document.querySelector('#orbit-toggle').click()");
+ check('desktop eligibility restores preferred orbit',await evaluate("!document.querySelector('#component-orbit').hidden"),true);
  await evaluate("document.querySelector('#language').click()");
  check('Arabic RTL enabled',await evaluate("[document.documentElement.lang,document.documentElement.dir]"),['ar','rtl']);
  check('orbit control label is Arabic',await evaluate("(/[\u0600-\u06ff]/).test(document.querySelector('#orbit-toggle').getAttribute('aria-label'))"),true);
