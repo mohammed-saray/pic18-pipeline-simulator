@@ -192,6 +192,7 @@
       <div class="mode-tools" role="group" aria-label="Component navigation" data-i18n-label="orbitTools">
         <button type="button" id="orbit-toggle" class="orbit-icon-control" aria-label="Show orbital navigation" title="Show orbital navigation" aria-controls="component-orbit" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4.7" transform="rotate(-35 12 12)"/><circle cx="12" cy="12" r="2.7"/><circle cx="20.2" cy="6.1" r="1.9" fill="currentColor" stroke="none"/></svg></button>
         <div class="orbit-playback" id="orbit-playback" hidden>
+          <button type="button" id="orbit-brand-reset" class="orbit-icon-control" aria-label="Center M7 AI.G" title="Center M7 AI.G"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg></button>
           <button type="button" id="orbit-motion" class="orbit-icon-control" aria-label="Pause orbit" title="Pause orbit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
           <select id="orbit-speed" class="orbit-speed" aria-label="Orbit speed" title="Orbit speed">
             <option value="1">1×</option><option value="2">2×</option><option value="3">3×</option>
@@ -207,8 +208,9 @@
       <button type="button" class="component-card" data-node="pc" aria-pressed="false"><span class="card-label">PC</span><span class="card-value mono" id="tile-pc">0x0000</span><span class="card-status" aria-hidden="true"></span></button>
       <button type="button" class="component-card" data-node="wreg" aria-pressed="false"><span class="card-label">WREG</span><span class="card-value mono" id="tile-wreg">0x00</span><span class="card-status" aria-hidden="true"></span></button>
       </section>
-      <div class="component-orbit" id="component-orbit" hidden role="group" aria-label="Orbital component navigation" data-i18n-label="orbitNavigation">
+      <div class="component-orbit" id="component-orbit" hidden role="group" aria-label="M7 AI.G Orbit component navigation" data-i18n-label="orbitNavigation">
         <div class="orbit-path" aria-hidden="true"></div>
+        <a class="orbit-brand" id="orbit-brand" href="https://www.instagram.com/m7.ai.g/" target="_blank" rel="noopener noreferrer" aria-label="M7 AI.G on Instagram" title="M7 AI.G on Instagram"><img src="m7-liquid-glass.png" alt="M7 AI.G" width="74" height="74"></a>
         <button type="button" class="orbit-node" data-node="flash" aria-pressed="false"><span class="orbit-glyph"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 4h14l7 7v25H10z"/><path d="M24 4v8h7M17 17h9M17 23h9M17 29h6"/><path d="M7 12h3M7 20h3M7 28h3"/></svg></span><span>Flash</span></button>
         <button type="button" class="orbit-node" data-node="cpu" aria-pressed="true"><span class="orbit-glyph"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="10" y="10" width="20" height="20" rx="4"/><rect x="16" y="16" width="8" height="8" rx="2"/><path d="M15 4v6m10-6v6M15 30v6m10-6v6M4 15h6M4 25h6m20-10h6m-6 10h6"/></svg></span><span>CPU</span></button>
         <button type="button" class="orbit-node" data-node="ram" aria-pressed="false"><span class="orbit-glyph"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="32" height="19" rx="3"/><rect x="8" y="15" width="9" height="9" rx="1"/><rect x="22" y="15" width="9" height="9" rx="1"/><path d="M9 29v5m6-5v5m10-5v5m6-5v5"/></svg></span><span>RAM</span></button>
@@ -366,7 +368,7 @@
       selectNode: 'اختيار مكوّن',
       cardGroup: 'القيم الحية واختيار المكوّنات',
       orbitTools: 'أدوات التنقل بين المكوّنات',
-      orbitNavigation: 'التنقل المداري للمكوّنات',
+      orbitNavigation: 'مدار M7 AI.G للمكوّنات',
       timeline: 'تسلسل دورات التعليمات',
       ready: 'البدء',
       firstFetch: 'الجلب الأول',

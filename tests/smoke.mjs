@@ -44,6 +44,9 @@ try {
  await rpc('Page.navigate',{url:page});
  for(let n=0;n<40;n++){if(await evaluate("document.readyState==='complete' && !!document.querySelector('.component-card')"))break;await wait(100);}
  check('first paint opens desktop orbit',await evaluate("!document.querySelector('#component-orbit').hidden && document.querySelector('#component-navigation').classList.contains('orbit-mode')"),true);
+ await wait(250);
+ check('default original M7 logo center and safe Instagram link',await evaluate("(()=>{const a=document.querySelector('#orbit-brand'),i=a.querySelector('img');return !a.hidden&&a.href==='https://www.instagram.com/m7.ai.g/'&&a.target==='_blank'&&a.rel.includes('noopener')&&a.rel.includes('noreferrer')&&i.naturalWidth>0&&i.getAttribute('src')==='m7-liquid-glass.png'})()"),true);
+ check('five components orbit around original logo initially',await evaluate("document.querySelector('#component-orbit').dataset.center==='brand'&&[...document.querySelectorAll('.orbit-node')].every(el=>Math.hypot(parseFloat(el.style.getPropertyValue('--orbit-x')),parseFloat(el.style.getPropertyValue('--orbit-y')))>85)"),true);
  const snapshot=()=>evaluate("['cycle-count','tile-flash','tile-cpu','tile-ram','tile-pc','tile-wreg'].map(id=>document.getElementById(id).textContent)");
  check('initial values',await snapshot(),['00 / 04','—','Idle','0x00','0x0000','0x00']);
  const frames=[['01 / 04','MOVLW','Idle','0x00','0x0002','0x00'],['02 / 04','MOVWF','MOVLW','0x00','0x0004','0x25'],['03 / 04','INCF','MOVWF','0x25','0x0006','0x25'],['04 / 04','—','INCF','0x26','0x0006','0x25']];
@@ -119,6 +122,13 @@ try {
  check('orbit mouse click selects PC everywhere',await evaluate("[...document.querySelectorAll('[data-node=pc]')].every(el=>el.getAttribute('aria-pressed')==='true') && document.querySelector('#node-value').textContent==='0x0002'"),true);
  check('new selected orbit node smoothly reaches center',await evaluate("(()=>{const el=document.querySelector('.orbit-node[data-node=pc]');return Math.abs(parseFloat(el.style.getPropertyValue('--orbit-x')))<1 && Math.abs(parseFloat(el.style.getPropertyValue('--orbit-y')))<1})()"),true);
  check('orbit selection does not advance simulation',await snapshot(),frames[0]);
+ check('component selection hides brand center',await evaluate("document.querySelector('#orbit-brand').hidden && document.querySelector('#component-orbit').dataset.center==='component'"),true);
+ await evaluate("document.querySelector('#orbit-brand-reset').click()");
+ await wait(700);
+ check('logo restore keeps PC inspector and cycle fixed',await evaluate("!document.querySelector('#orbit-brand').hidden && document.querySelector('#component-orbit').dataset.center==='brand' && document.querySelector('#node-value').textContent==='0x0002' && document.querySelector('#cycle-count').textContent==='01 / 04'"),true);
+ await evaluate("document.querySelector('.orbit-node[data-node=pc]').click()");
+ await wait(700);
+ check('select again returns PC to center',await evaluate("document.querySelector('#orbit-brand').hidden && Math.abs(parseFloat(document.querySelector('.orbit-node[data-node=pc]').style.getPropertyValue('--orbit-x')))<1"),true);
  await rpc('Input.dispatchMouseEvent',{type:'mouseMoved',x:5,y:5});
  await rpc('Input.dispatchKeyEvent',{type:'keyDown',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
  await rpc('Input.dispatchKeyEvent',{type:'keyUp',key:'Tab',code:'Tab',windowsVirtualKeyCode:9});
@@ -149,6 +159,7 @@ try {
  await evaluate("document.querySelector('#language').click()");
  check('Arabic RTL enabled',await evaluate("[document.documentElement.lang,document.documentElement.dir]"),['ar','rtl']);
  check('orbit control label is Arabic',await evaluate("(/[\u0600-\u06ff]/).test(document.querySelector('#orbit-toggle').getAttribute('aria-label'))"),true);
+ check('Arabic M7 AI.G orbit identity',await evaluate("document.querySelector('#component-orbit').getAttribute('aria-label').includes('M7 AI.G')"),true);
  check('Arabic text displayed',await evaluate("(/[\\u0600-\\u06ff]/).test(document.querySelector('h1').textContent)"),true);
  await rpc('Emulation.setDeviceMetricsOverride',{width:375,height:812,deviceScaleFactor:1,mobile:true});
  await rpc('Emulation.setTouchEmulationEnabled',{enabled:true});

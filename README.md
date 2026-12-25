@@ -13,7 +13,7 @@ An interactive teaching model of the PIC18 Harvard architecture. The signal map 
 
 Open `index.html` in a browser or choose **Open in Integrated Browser** from its editor tab in VS Code. The lab uses HTML, CSS, SVG and JavaScript and runs offline.
 
-Choose **Next cycle** to step through the instructions or **Play** to run the sequence. Select a live component card or a circle to inspect its role and current value. Use the timeline to revisit any cycle. On eligible desktops, the orbital component navigator opens by default; its icon toggles the static grid: choose a component to move it to the center while its fixed live values and diagram remain unchanged. The pause icon stops the orbit, the speed selector offers 1×, 2×, and 3×, and nearby pointer interaction slows motion. Keyboard focus pauses it; mobile and reduced-motion preferences keep the static grid.
+Choose **Next cycle** to step through the instructions or **Play** to run the sequence. Select a live component card or a circle to inspect its role and current value. Use the timeline to revisit any cycle. On eligible desktops, the M7 AI.G orbital component navigator opens by default with the original logo linking to Instagram; its icon toggles the static grid. The center reticle restores the logo without changing the inspected component: choose a component to move it to the center while its fixed live values and diagram remain unchanged. The pause icon stops the orbit, the speed selector offers 1×, 2×, and 3×, and nearby pointer interaction slows motion. Keyboard focus pauses it; mobile and reduced-motion preferences keep the static grid.
 
 | Cycle | Fetch | Execute |
 | --- | --- | --- |
