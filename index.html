@@ -190,9 +190,9 @@
 
     <div class="component-mode">
       <div class="mode-tools" role="group" aria-label="Component navigation" data-i18n-label="orbitTools">
-        <button type="button" id="orbit-toggle" class="orbit-icon-control" aria-label="Show orbital navigation" title="Show orbital navigation" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4.7" transform="rotate(-35 12 12)"/><circle cx="12" cy="12" r="2.7"/><circle cx="20.2" cy="6.1" r="1.9" fill="currentColor" stroke="none"/></svg></button>
+        <button type="button" id="orbit-toggle" class="orbit-icon-control" aria-label="Show orbital navigation" title="Show orbital navigation" aria-controls="component-orbit" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="4.7" transform="rotate(-35 12 12)"/><circle cx="12" cy="12" r="2.7"/><circle cx="20.2" cy="6.1" r="1.9" fill="currentColor" stroke="none"/></svg></button>
         <div class="orbit-playback" id="orbit-playback" hidden>
-          <button type="button" id="orbit-motion" class="orbit-icon-control" aria-label="Pause orbit" title="Pause orbit" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+          <button type="button" id="orbit-motion" class="orbit-icon-control" aria-label="Pause orbit" title="Pause orbit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
           <select id="orbit-speed" class="orbit-speed" aria-label="Orbit speed" title="Orbit speed">
             <option value="1">1×</option><option value="2">2×</option><option value="3">3×</option>
           </select>
@@ -200,7 +200,7 @@
       </div>
     </div>
     <div class="component-navigation" id="component-navigation">
-      <section class="component-strip" aria-label="Live components" data-i18n-label="selectNode">
+      <section class="component-strip" aria-label="Live component values and selector" data-i18n-label="cardGroup">
       <button type="button" class="component-card" data-node="flash" aria-pressed="false"><span class="card-label">Flash</span><span class="card-value mono" id="tile-flash">—</span><span class="card-status" aria-hidden="true"></span></button>
       <button type="button" class="component-card" data-node="cpu" aria-pressed="true"><span class="card-label">CPU</span><span class="card-value mono" id="tile-cpu">Idle</span><span class="card-status" aria-hidden="true"></span></button>
       <button type="button" class="component-card" data-node="ram" aria-pressed="false"><span class="card-label">RAM</span><span class="card-value mono" id="tile-ram">0x00</span><span class="card-status" aria-hidden="true"></span></button>
@@ -364,6 +364,7 @@
       execute: 'التنفيذ',
       inspect: 'استكشف أحد المكوّنات',
       selectNode: 'اختيار مكوّن',
+      cardGroup: 'القيم الحية واختيار المكوّنات',
       orbitTools: 'أدوات التنقل بين المكوّنات',
       orbitNavigation: 'التنقل المداري للمكوّنات',
       timeline: 'تسلسل دورات التعليمات',

@@ -16,10 +16,11 @@
  function labels(){
   mode.innerHTML=enabled?glyphs.grid:glyphs.orbit;
   label(mode,enabled?'Show component grid':'Show orbital navigation',enabled?'عرض شبكة المكونات':'عرض التنقل المداري');
-  mode.setAttribute('aria-pressed',String(enabled));
+  mode.setAttribute('aria-expanded',String(enabled));
+  mode.dataset.active=String(enabled);
   motion.innerHTML=paused?glyphs.play:glyphs.pause;
   label(motion,paused?'Play orbit':'Pause orbit',paused?'تشغيل المدار':'إيقاف المدار مؤقتاً');
-  motion.setAttribute('aria-pressed',String(paused));
+  motion.dataset.active=String(paused);
   label(speed,'Orbit speed','سرعة المدار');
  }
  function stop(){if(frame) cancelAnimationFrame(frame);frame=0;last=0;}
@@ -31,39 +32,49 @@
   last=now;
   if(!paused && !focused) phase=(phase+delta*.22*Number(speed.value)*(hovering ? .18 : 1))%(Math.PI*2);
   const selected=nodes.find(node=>node.getAttribute('aria-pressed')==='true')||nodes[1];
-  const others=nodes.filter(node=>node!==selected);
-  const targets=new Map([[selected,[0,0]]]);
-  others.forEach((node,index)=>{
-   const a=phase+index*Math.PI*2/others.length;
-   targets.set(node,[Math.cos(a)*78,Math.sin(a)*78]);
-  });
+  // Each component retains its own orbital slot. Selecting one moves only it and
+  // the old center, so the other nodes do not jump or cross each other.
+  const targets=new Map(nodes.map((node,index)=>{
+   const a=phase+index*Math.PI*2/nodes.length;
+   return [node,node===selected?[0,0]:[Math.cos(a)*89,Math.sin(a)*89]];
+  }));
+  let settling=false;
   for(const node of nodes){
    const target=targets.get(node);
    const old=spots.get(node)||target;
    const ease=delta?1-Math.exp(-delta*9):1;
    const current=[old[0]+(target[0]-old[0])*ease,old[1]+(target[1]-old[1])*ease];
+   if(Math.hypot(target[0]-current[0],target[1]-current[1])>.15) settling=true;
    spots.set(node,current);
    node.style.setProperty('--orbit-x',current[0].toFixed(2)+'px');
    node.style.setProperty('--orbit-y',current[1].toFixed(2)+'px');
   }
-  frame=requestAnimationFrame(draw);
+  if((!paused && !focused)||settling) frame=requestAnimationFrame(draw);
+  else last=0;
  }
- function start(){if(!frame && enabled && eligible.matches && !document.hidden) frame=requestAnimationFrame(draw);}
+ function start(){
+  if(!frame && enabled && eligible.matches && !document.hidden){last=performance.now();frame=requestAnimationFrame(draw);}
+ }
  function setMode(next){
+  const hadFocus=stage.contains(document.activeElement);
   enabled=Boolean(next && eligible.matches);
   nav.classList.toggle('orbit-mode',enabled);
   stage.hidden=!enabled;playback.hidden=!enabled;
   hovering=false;focused=false;spots.clear();
-  if(enabled) start();else stop();
+  if(enabled) start();else {
+   stop();
+   if(hadFocus) cards.find(card=>card.getAttribute('aria-pressed')==='true')?.focus({preventScroll:true});
+  }
   labels();
  }
  mode.addEventListener('click',()=>setMode(!enabled));
- motion.addEventListener('click',()=>{paused=!paused;labels();});
+ motion.addEventListener('click',()=>{paused=!paused;labels();start();});
  stage.addEventListener('pointerenter',()=>{hovering=true;});
  stage.addEventListener('pointerleave',()=>{hovering=false;});
  stage.addEventListener('focusin',event=>{focused=event.target.matches(':focus-visible');});
- stage.addEventListener('pointerdown',()=>{focused=false;});
- stage.addEventListener('focusout',e=>{if(!stage.contains(e.relatedTarget))focused=false;});
+ stage.addEventListener('pointerdown',()=>{focused=false;start();});
+ stage.addEventListener('focusout',e=>{if(!stage.contains(e.relatedTarget)){focused=false;start();}});
+ new MutationObserver(start).observe(stage,{attributes:true,attributeFilter:['aria-pressed'],subtree:true});
  eligible.addEventListener('change',()=>{if(!eligible.matches)setMode(false);});
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start();});
  new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});

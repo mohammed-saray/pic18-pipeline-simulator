@@ -128,6 +128,13 @@ try {
  check('orbit desktop no overflow',await evaluate("document.documentElement.scrollWidth<=document.documentElement.clientWidth+1"),true);
  await evaluate("document.querySelector('#orbit-toggle').click()");
  check('grid restored',await evaluate("document.querySelector('#component-orbit').hidden && !document.querySelector('#component-navigation').classList.contains('orbit-mode')"),true);
+ check('focus restored to selected static card when orbit closes',await evaluate("document.activeElement.classList.contains('component-card') && document.activeElement.getAttribute('data-node')==='pc'"),true);
+ await evaluate("document.querySelector('#orbit-toggle').click()");
+ await rpc('Emulation.setTouchEmulationEnabled',{enabled:true});
+ await wait(250);
+ check('desktop touch forces static mode',await evaluate("document.querySelector('#component-orbit').hidden && getComputedStyle(document.querySelector('.component-mode')).display==='none'"),true);
+ await rpc('Emulation.setTouchEmulationEnabled',{enabled:false});
+ await wait(100);
  await evaluate("document.querySelector('#orbit-toggle').click()");
  await rpc('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
  await wait(350);
