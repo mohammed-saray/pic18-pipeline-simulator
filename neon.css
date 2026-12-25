@@ -90,3 +90,16 @@ h1 { font-family:"Segoe UI",Arial,sans-serif;font-size:clamp(2rem,4vw,3.8rem);fo
 [dir=rtl] .component-card .card-value{text-align:right}
 .node[data-node=cpu]:hover .surface,.node[data-node=cpu]:focus-visible .surface{stroke:var(--board-ink)}
 .node[data-node=cpu].is-active .surface{stroke:var(--fetch)}
+
+/* Static hardware glyphs: component colors are identity, not new simulator states. */
+.graph .map-icon { color:var(--component-glow);fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;filter:drop-shadow(0 0 3px var(--component-glow)); }
+.graph .map-icon .glass-icon { fill:color-mix(in srgb,var(--component-glow) 20%,#10233d);stroke:currentColor; }
+.graph .node[data-node=flash] { --component-glow:#7cffe5; }
+.graph .node[data-node=cpu] { --component-glow:#64e9ff; }
+.graph .node[data-node=ram] { --component-glow:#ffd477; }
+.graph .node[data-node=pc] { --component-glow:#b99cff; }
+.graph .node[data-node=wreg] { --component-glow:#ff94db; }
+.graph .node[data-node=flash] .node-name,.graph .node[data-node=ram] .node-name{font-size:22px}
+.graph .node[data-node=cpu] .node-name{font-size:24px}
+.graph .node[data-node=pc] .node-name,.graph .node[data-node=wreg] .node-name{font-size:19px}
+.graph .node[data-node=pc] .graph-value,.graph .node[data-node=wreg] .graph-value{font-size:16px}
